@@ -1,44 +1,54 @@
-{% set name = "hyperframe" %}
-{% set version = "6.2.0" %}
-{% set sha256 = "80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f" %}
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.2.0"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: hyperframe
+  version: ${{ version }}
 
 source:
-  fn: {{ name }}-{{ version }}.tar.gz
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: {{ sha256 }}
+  url: https://files.pythonhosted.org/packages/source/h/hyperframe/hyperframe-${{ version }}.tar.gz
+  sha256: 80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f
 
 build:
   number: 0
   noarch: python
-  script: "{{ PYTHON }} -m pip install . -vv"
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --check-build-dependencies
 
 requirements:
   host:
-    - python {{ python_min }}
     - pip
+    - python ${{ python_min }}.*
     - setuptools
+    - setuptools-scm
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
 
-test:
-  requires:
-    - python {{ python_min }}
-  imports:
-    - hyperframe
-
+tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - hyperframe/**
+        - hyperframe-${{ version }}.dist-info/**
+  - python:
+      imports: hyperframe
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 about:
-  home: http://python-hyper.org/hyperframe/
   license: MIT
-  license_family: MIT
   license_file: LICENSE
-  summary: 'Pure-Python HTTP/2 framing '
-  dev_url: https://github.com/python-hyper/hyperframe
+  summary: Pure-Python HTTP/2 framing
+  homepage: https://pypi.org/project/hyperframe
+  repository: https://github.com/python-hyper/hyperframe
+  documentation: http://python-hyper.org/hyperframe/
 
 extra:
   recipe-maintainers:
     - primozgodec
     - astaric
+
