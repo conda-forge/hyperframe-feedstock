@@ -31,6 +31,8 @@ requirements:
 tests:
   - package_contents:
       strict: true
+      files:
+        - etc/conda/test-files/hyperframe/**
       site_packages:
         - hyperframe/**
         - hyperframe-${{ version }}.dist-info/**
@@ -40,6 +42,17 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - ${{ python_check_max }}.*
+  - files:
+      source:
+        - pyproject.toml
+        - tests/**
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pytest
+    script:
+      - pytest -vv --tb=long --color=yes
+
 about:
   license: MIT
   license_file: LICENSE
