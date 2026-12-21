@@ -3,13 +3,15 @@ About hyperframe-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/hyperframe-feedstock/blob/main/LICENSE.txt)
 
-Home: http://python-hyper.org/hyperframe/
+Home: https://pypi.org/project/hyperframe
 
 Package license: MIT
 
-Summary: Pure-Python HTTP/2 framing 
+Summary: Pure-Python HTTP/2 framing
 
 Development: https://github.com/python-hyper/hyperframe
+
+Documentation: http://python-hyper.org/hyperframe/
 
 Current build status
 ====================
