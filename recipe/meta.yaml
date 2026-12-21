@@ -12,7 +12,7 @@ source:
   sha256: {{ sha256 }}
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: "{{ PYTHON }} -m pip install . -vv"
 
@@ -21,14 +21,19 @@ requirements:
     - python {{ python_min }}
     - pip
     - setuptools
+    - setuptools-scm >=10.3.4
   run:
     - python >={{ python_min }}
 
 test:
   requires:
     - python {{ python_min }}
+    - pip
   imports:
     - hyperframe
+  commands:
+    - pip check
+    - python -c "import importlib.metadata as m; assert m.version('hyperframe') == '{{ version }}'"
 
 about:
   home: http://python-hyper.org/hyperframe/
