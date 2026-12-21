@@ -13,7 +13,7 @@ source:
   sha256: 80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script:
     - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --check-build-dependencies
@@ -22,8 +22,9 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
-    - setuptools-scm
+    - setuptools >=82
+    - setuptools-scm >=10.3.4
+    - wheel >=0.46.3
   run:
     - python >=${{ python_min }}
 
