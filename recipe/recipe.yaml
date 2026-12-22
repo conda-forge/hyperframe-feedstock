@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "6.2.1"
+
+package:
+  name: hyperframe
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/hyperframe/hyperframe-${{ version }}.tar.gz
+  sha256: 658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --check-build-dependencies
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=82
+    - setuptools-scm >=10.3.4
+    - wheel >=0.46.3
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - package_contents:
+      strict: true
+      files:
+        - etc/conda/test-files/hyperframe/**
+      site_packages:
+        - hyperframe/**
+        - hyperframe-${{ version }}.dist-info/**
+  - python:
+      imports: hyperframe
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - files:
+      source:
+        - pyproject.toml
+        - tests/**
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pytest
+    script:
+      - pytest -vv --tb=long --color=yes
+
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Pure-Python HTTP/2 framing
+  homepage: https://pypi.org/project/hyperframe
+  repository: https://github.com/python-hyper/hyperframe
+  documentation: http://python-hyper.org/hyperframe/
+
+extra:
+  recipe-maintainers:
+    - primozgodec
+    - astaric
